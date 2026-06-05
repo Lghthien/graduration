@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lễ Tốt Nghiệp – Lê Gia Hoàng Thiện · UIT 2026</title>
+  <meta name="description"
+    content="Thư mời tham dự Lễ Tốt Nghiệp của Lê Gia Hoàng Thiện – ngành Mạng Máy Tính và Truyền Thông Dữ Liệu tại Trường Đại học Công nghệ Thông tin 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Alfa+Slab+One&family=Dancing+Script:wght@600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+
+<body>
+
+  <!-- NETWORK CANVAS BACKGROUND -->
+  <canvas id="networkCanvas"></canvas>
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen">
+    <div class="loading-inner">
+      <div class="packet-anim">
+        <div class="packet"></div>
+        <div class="packet-trail"></div>
+      </div>
+      <p class="loading-label mono">ESTABLISHING CONNECTION...</p>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+      <p class="loading-percent mono" id="loadingPercent">0%</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main id="mainContent" class="hidden">
+
+    <!-- ══════════════════════════════════════
+         1. HERO BANNER
+    ══════════════════════════════════════ -->
+    <section class="hero" id="home">
+
+      <!-- Ảnh Chân Dung Tốt Nghiệp -->
+      <div class="hero-building-wrap fade-in" style="--d:0.2s">
+        <div class="portrait-card">
+          <div class="portrait-inner">
+            <img src="images/profile.jpg" alt="Chân dung tốt nghiệp Lê Gia Hoàng Thiện" class="portrait-img" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="badge-wrap fade-in" style="--d:0.3s">
+          <span class="badge"><span class="badge-dot"></span>WELCOME TO MY GRADUATION</span>
+        </div>
+
+        <h1 class="hero-title fade-in" style="--d:0.45s">
+          <span class="title-main">LỄ TỐT NGHIỆP</span>
+          <span class="title-name">Lê Gia Hoàng Thiện</span>
+          <span class="title-major mono">Mạng Máy Tính &amp; Truyền Thông Dữ Liệu</span>
+        </h1>
+
+        <p class="hero-sub fade-in" style="--d:0.6s">
+          Trân trọng kính mời Thầy Cô, Gia đình và Bạn bè<br />
+          đến chung vui cùng mình trong ngày trọng đại này!
+        </p>
+
+        <!-- Countdown -->
+        <div class="countdown-wrap fade-in" style="--d:0.75s">
+          <p class="mono countdown-label">⟶ SỰ KIỆN DIỄN RA SAU</p>
+          <div class="countdown">
+            <div class="cd-item"><span class="cd-num" id="cd-days">00</span><span class="cd-unit">NGÀY</span></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-item"><span class="cd-num" id="cd-hours">00</span><span class="cd-unit">GIỜ</span></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-item"><span class="cd-num" id="cd-mins">00</span><span class="cd-unit">PHÚT</span></div>
+            <span class="cd-sep">:</span>
+            <div class="cd-item"><span class="cd-num" id="cd-secs">00</span><span class="cd-unit">GIÂY</span></div>
+          </div>
+        </div>
+
+        <div class="hero-cta fade-in" style="--d:0.9s">
+          <a href="#rsvp" class="btn btn-primary" id="heroRsvpBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+            </svg>
+            XÁC NHẬN THAM GIA
+          </a>
+          <a href="#event" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            THÔNG TIN BUỔI LỄ
+          </a>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span class="mono">SCROLL</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         2. LỜI NGỎ – THE JOURNEY
+    ══════════════════════════════════════ -->
+    <section class="section journey-section" id="journey">
+      <div class="section-inner">
+        <div class="journey-grid">
+          <div class="journey-deco" data-aos>
+            <div class="journey-deco-inner">
+              <div class="deco-ring r1"></div>
+              <div class="deco-ring r2"></div>
+              <div class="deco-ring r3"></div>
+              <div class="deco-year">2022 → 2026</div>
+              <div class="deco-label mono">4 NĂM · 7 KỲ · 1 HÀNH TRÌNH</div>
+            </div>
+          </div>
+
+          <div class="journey-text" data-aos>
+            <h2 class="section-title">Lời Ngỏ</h2>
+            <div class="journey-quote">"</div>
+            <p>
+              Hành trình 4 năm tại giảng đường Đại học Công nghệ Thông tin cuối cùng đã đến một cột mốc thật ý nghĩa.
+              Từ những buổi học lập trình đầu tiên bỡ ngỡ, những đêm thức trắng debug code, đến những lần vỡ oà khi hiểu
+              ra
+              cách các gói tin tìm đường trong mạng lưới — tất cả đều là những ký ức mình trân trọng nhất.
+            </p>
+            <p>
+              Cảm ơn Thầy Cô đã truyền lửa tri thức. Cảm ơn gia đình đã luôn là điểm tựa vững chắc nhất.
+              Cảm ơn những người bạn đồng hành đã cùng mình vượt qua những packet loss trong cuộc đời 😄.
+            </p>
+            <p class="journey-sign">Trân trọng &amp; biết ơn,<br /><strong>Lê Gia Hoàng Thiện</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         2b. THÀNH TÍCH – ACHIEVEMENTS CAROUSEL
+    ══════════════════════════════════════ -->
+    <section class="achievements-section" id="achievements">
+      <div class="section-header section-inner">
+        <h2 class="section-title">Thành Tích </h2>
+        <p class="section-desc">Những dấu ấn đáng nhớ trong hành trình 4 năm đại học</p>
+      </div>
+      <div class="carousel-outer">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide"><img src="images/hk12022-2023.jpg" alt="Bằng khen xuất sắc" />
+            <div class="slide-caption">HK1 (2022-2023)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/hk22022-2023.jpg" alt="Nhận giải thưởng" />
+            <div class="slide-caption">HK2 (2022-2023)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/hk12023-2024.jpg" alt="Hackathon" />
+            <div class="slide-caption">HK1 (2023-2024)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/hk22023-2024.jpg" alt="Lab mạng" />
+            <div class="slide-caption">HK2 (2023-2024)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/hk12024-2025.jpg" alt="Nghiên cứu khoa học" />
+            <div class="slide-caption">HK1 (2024-2025)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/hk22024-2025.jpg" alt="Thực tập" />
+            <div class="slide-caption">HK2 (2024-2025)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/hk12025-2026.jpg" alt="CLB sinh viên" />
+            <div class="slide-caption">HK1 (2025-2026)</div>
+          </div>
+          <div class="carousel-slide"><img src="images/bangtotnghiep.jpg" alt="Lập trình thi đấu" />
+            <div class="slide-caption">🏆 Bằng tốt nghiệp</div>
+          </div>
+          <!-- Duplicate for seamless loop -->
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk12022-2023.jpg" alt="" />
+            <div class="slide-caption">HK1 (2022-2023)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk22022-2023.jpg" alt="" />
+            <div class="slide-caption">HK2 (2022-2023)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk12023-2024.jpg" alt="" />
+            <div class="slide-caption">HK1 (2023-2024)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk22023-2024.jpg" alt="" />
+            <div class="slide-caption">HK2 (2023-2024)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk12024-2025.jpg" alt="" />
+            <div class="slide-caption">HK1 (2024-2025)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk22024-2025.jpg" alt="" />
+            <div class="slide-caption">HK2 (2024-2025)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/hk12025-2026.jpg" alt="" />
+            <div class="slide-caption">HK1 (2025-2026)</div>
+          </div>
+          <div class="carousel-slide" aria-hidden="true"><img src="images/bangtotnghiep.jpg" alt="" />
+            <div class="slide-caption">🏆 Bằng tốt nghiệp</div>
+          </div>
+        </div>
+        <div class="carousel-fade carousel-fade-left"></div>
+        <div class="carousel-fade carousel-fade-right"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         3. THÔNG TIN BUỔI LỄ
+    ══════════════════════════════════════ -->
+    <section class="section event-section" id="event">
+      <div class="section-inner">
+        <h2 class="section-title">Thông Tin Buổi Lễ</h2>
+      </div>
+
+      <div class="event-grid">
+        <!-- Block 1: Lễ chính thức -->
+        <div class="event-card official" data-aos>
+          <div class="event-card-header">
+            <div class="event-icon">🎓</div>
+            <div>
+              <div class="event-card-type mono">LỄ CHÍNH THỨC</div>
+              <h3 class="event-card-title">Lễ Tốt Nghiệp</h3>
+            </div>
+          </div>
+          <div class="event-details">
+            <div class="event-detail-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <div>
+                <span class="detail-label mono">Thời gian</span>
+                <span class="detail-value">16:00 – Thứ Tư, 10/06/2026</span>
+              </div>
+            </div>
+            <div class="event-detail-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <div>
+                <span class="detail-label mono">Địa điểm</span>
+                <span class="detail-value">Trước Tòa E, Trường ĐH Công nghệ Thông tin</span>
+                <span class="detail-sub">Khu phố 6, P. Linh Trung, TP. Thủ Đức, TP.HCM</span>
+              </div>
+            </div>
+          </div>
+          <!-- Google Maps embed -->
+          <div class="map-wrap">
+            <iframe title="Bản đồ UIT"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.4896899847646!2d106.80138937480702!3d10.869545089298655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317527587e9ad5bf%3A0xafa66f9c8be3c91!2zVHLGsOG7nW5nIMSQYWkgaOG7jWMgQ8O0bmcgbmdoacOqcCBUaMO0bmcgdGlu!5e0!3m2!1svi!2s!4v1717597488!5m2!1svi!2s"
+              width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- Ảnh Tòa E UIT -->
+        <div class="event-card party" data-aos style="padding: 0; overflow: hidden; border-color: rgba(0,210,255,.2);">
+          <div class="building-label mono" style="padding: 16px 20px;">
+            <span class="building-dot"></span>
+            TÒA E · TRƯỜNG ĐH CÔNG NGHỆ THÔNG TIN
+          </div>
+          <img src="images/toaE.jpg" alt="Tòa E - Trường Đại học Công nghệ Thông tin UIT" class="building-img"
+            style="aspect-ratio: 16/9; border-radius: 0;" />
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         4. GALLERY
+    ══════════════════════════════════════ -->
+    <section class="section gallery-section" id="gallery">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Album Kỷ Niệm</h2>
+          <p class="section-desc">Những khoảnh khắc đáng nhớ trên hành trình 4 năm đại học</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item gi-large" data-aos>
+            <img src="images/me.jpg" alt="Lê Gia Hoàng Thiện – Tốt nghiệp 2026" />
+            <div class="gallery-overlay"><span>Lễ Tốt Nghiệp 🎓</span></div>
+          </div>
+          <div class="gallery-item" data-aos>
+            <img src="images/team.JPG" alt="Cùng hội bạn thân" />
+            <div class="gallery-overlay"><span>Hội Bạn Thân 👫</span></div>
+          </div>
+          <div class="gallery-item" data-aos>
+            <img src="images/gia dinh.jpg" alt="Cùng gia đình" />
+            <div class="gallery-overlay"><span>Cùng Gia Đình ❤️</span></div>
+          </div>
+          <div class="gallery-item" data-aos>
+            <img src="images/chiem.jpg" alt="Hội chị em" />
+            <div class="gallery-overlay"><span>Hội chị em 🏫</span></div>
+          </div>
+          <div class="gallery-item" data-aos>
+            <img src="images/quansu.JPG" alt="quân sự" />
+            <div class="gallery-overlay"><span>Quân sự 📜</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         5. RSVP FORM
+    ══════════════════════════════════════ -->
+    <section class="section rsvp-section" id="rsvp">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Xác Nhận Tham Gia</h2>
+          <p class="section-desc">Vui lòng xác nhận trước ngày <strong>10/06/2026</strong> để mình chuẩn bị tốt nhất!
+          </p>
+        </div>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <!-- Tên -->
+          <div class="form-group" data-aos>
+            <label for="f-name" class="mono">01 &nbsp;Họ và tên của bạn là gì? *</label>
+            <input type="text" id="f-name" name="name" placeholder="Nguyễn Văn A" required />
+          </div>
+
+          <!-- Tham dự -->
+          <div class="form-group" data-aos>
+            <label class="mono">02 &nbsp;Bạn sẽ đến chung vui với mình chứ? *</label>
+            <div class="radio-group">
+              <label class="radio-option" id="opt-yes">
+                <input type="radio" name="attend" value="yes" required />
+                <span class="radio-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>✅ Chắc chắn đến!</span>
+              </label>
+              <label class="radio-option" id="opt-no">
+                <input type="radio" name="attend" value="no" />
+                <span class="radio-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </span>
+                <span>😢 Mình bận mất rồi, gửi lời chúc nhé!</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" data-aos>
+            <label for="f-email" class="mono">03 &nbsp;Email của bạn là gì? *</label>
+            <input type="email" id="f-email" name="email" placeholder="example@gmail.com" required />
+          </div>
+
+          <!-- Lời chúc -->
+          <div class="form-group" data-aos>
+            <label for="f-wish" class="mono">04 &nbsp;Lời nhắn / Lời chúc dành cho tân cử nhân 🎉</label>
+            <textarea id="f-wish" name="wish" rows="4" placeholder="Viết lời chúc dành cho mình nhé..."></textarea>
+          </div>
+
+          <div data-aos>
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+              GỬI XÁC NHẬN
+            </button>
+          </div>
+        </form>
+
+        <!-- Success -->
+        <div class="rsvp-success hidden" id="rsvpSuccess">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3 class="mono">CONNECTION ESTABLISHED! 🎉</h3>
+          <p>Cảm ơn bạn đã xác nhận! Mình rất mong được gặp bạn tại lễ tốt nghiệp. Hẹn gặp ngày 10/06/2026 nhé!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         6. FOOTER
+    ══════════════════════════════════════ -->
+    <footer class="footer" id="contact">
+      <div class="footer-inner">
+        <div class="footer-name">Lê Gia Hoàng Thiện</div>
+        <p class="footer-degree">Cử nhân Mạng Máy Tính &amp; Truyền Thông Dữ Liệu · UIT 2026</p>
+
+        <p class="footer-thanks">
+          Cảm ơn bạn đã ghé thăm và dành thời gian quý báu của mình.<br />
+          Sự hiện diện của bạn là món quà ý nghĩa nhất với mình! 💙
+        </p>
+
+        <div class="footer-contact">
+          <a href="tel:+84398860701" class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 9.81a19.79 19.79 0 01-3.07-8.64A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            0398860701
+          </a>
+          <a href="https://facebook.com/hoang.thien.1705" target="_blank" class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg>
+            Facebook
+          </a>
+        </div>
+
+        <div class="footer-note mono">
+          <div class="footer-nodes">
+            <div class="fn-node"></div>
+            <div class="fn-line"></div>
+            <div class="fn-node active"></div>
+            <div class="fn-line"></div>
+            <div class="fn-node"></div>
+          </div>
+          <p>© 2026 · IPv6 Ready · Packet Loss: 0% · RTT: ∞ms of Memories</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
