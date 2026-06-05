@@ -90,12 +90,26 @@
   const loadingPct    = document.getElementById("loadingPercent");
   const mainContent   = document.getElementById("mainContent");
   let progress = 0;
+  let isLoaded = document.readyState === 'complete';
+  window.addEventListener('load', () => { isLoaded = true; });
 
   const loadTimer = setInterval(() => {
-    progress = Math.min(progress + Math.random()*3+.8, 100);
+    if (!isLoaded && progress >= 90) {
+      // Giữ ở 90-95% nếu ảnh chưa tải xong
+      progress = 90 + Math.random() * 2;
+    } else if (isLoaded) {
+      // Nếu ảnh đã tải xong, phóng thẳng lên 100%
+      progress += 5;
+      if (progress > 100) progress = 100;
+    } else {
+      // Tăng từ từ khi mới vào
+      progress += Math.random() * 3 + 0.8;
+    }
+
     loadingBar.style.width = progress + "%";
     loadingPct.textContent = Math.floor(progress) + "%";
-    if (progress >= 100) {
+    
+    if (progress >= 100 && isLoaded) {
       clearInterval(loadTimer);
       setTimeout(() => {
         loadingScreen.classList.add("fade-out");
